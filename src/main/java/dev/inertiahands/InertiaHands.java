@@ -11,7 +11,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
 public final class InertiaHands implements ModInitializer {
-    public static final Item KARAMBIT = new SwordItem(ToolMaterials.IRON, 2, -2.0f, new Item.Settings());
+    public static final Item KARAMBIT = new SwordItem(ToolMaterials.IRON, 1000, -2.0f, new Item.Settings()) /* убивает с одного удара */;
 
     @Override
     public void onInitialize() {
