@@ -1,0 +1,17 @@
+plugins { id 'fabric-loom' version '1.11-SNAPSHOT' }
+
+version = '1.2.0'
+group = 'dev.inertiahands'
+
+// Свежая сборка Yarn для 1.20.1 берётся с сервера Fabric (можно задать -Pyarn_mappings=...)
+def yarn = findProperty('yarn_mappings') ?:
+        new groovy.json.JsonSlurper().parse(new URL('https://meta.fabricmc.net/v2/versions/yarn/1.20.1'))[0].version
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings "net.fabricmc:yarn:${yarn}:v2"
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 17; it.options.encoding = 'UTF-8' }
