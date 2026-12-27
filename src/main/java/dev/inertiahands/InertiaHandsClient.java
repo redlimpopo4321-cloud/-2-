@@ -28,6 +28,7 @@ public final class InertiaHandsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         loadConfig();
+        BunnyHop.register();
         KeyBinding inspect = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.inertiahands.inspect", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Y, "category.inertiahands"));
         KeyBinding toggle = KeyBindingHelper.registerKeyBinding(new KeyBinding(
